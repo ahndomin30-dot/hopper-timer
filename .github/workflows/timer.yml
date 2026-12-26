@@ -8,4 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: call alert-run
-        run: curl -fsS -X POST -H "x-alert-key: ${{ secrets.ALERT_KEY }}" https://hopper-a6q.pages.dev/api/alert-run
+        env:
+          AK: ${{ secrets.ALERT_KEY }}
+        run: |
+          curl -fsS -X POST -H "x-alert-key: $AK" https://hopper-a6q.pages.dev/api/alert-run
