@@ -1,0 +1,11 @@
+name: hopper-alert-timer
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: call alert-run
+        run: curl -fsS -X POST -H "x-alert-key: ${{ secrets.ALERT_KEY }}" https://hopper-a6q.pages.dev/api/alert-run
